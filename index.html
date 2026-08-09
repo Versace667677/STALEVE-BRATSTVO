@@ -1,340 +1,472 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СТАЛЕВЕ БРАТСТВО | UA ONLINE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0c0f0d;
-  --panel:#141815;
-  --panel2:#1a1f1b;
-  --line:rgba(255,255,255,.08);
-  --orange:#ff7a1a;
-  --olive:#9aa05c;
-  --khaki:#d8d3b8;
-  --muted:#8a866f;
-  --stencil:'Black Ops One',system-ui;
-  --mono:'Share Tech Mono',monospace;
-}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--khaki);
-  font-family:'Rajdhani',sans-serif;
-  line-height:1.5;
-  overflow-x:hidden;
-}
-/* камуфляжна сітка */
-body::before{
-  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(154,160,92,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(154,160,92,.04) 1px,transparent 1px);
-  background-size:44px 44px;
-}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
-.mono{font-family:var(--mono);letter-spacing:1px}
-.hz{height:8px;background:repeating-linear-gradient(-45deg,var(--orange) 0 12px,#000 12px 24px);opacity:.7}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>СТАЛЕВЕ Братство | UA ONLINE</title>
+    <meta name="description" content="Офіційний портал елітного сталевого братства. Дисципліна, честь та сила єдності. Приєднуйся до лав найкращих.">
+    <meta name="theme-color" content="#1a1d18">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="СТАЛЕВЕ Братство | UA ONLINE">
+    <meta property="og:description" content="Елітне сталеве братство. Друга світова естетика. Незламний дух.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/1a1d18/c5a059?text=STALEVE+BRATSTVO">
 
-/* ===== HEADER ===== */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(12,15,13,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{font-family:var(--stencil);font-size:1rem;letter-spacing:1px;display:flex;align-items:center;gap:9px;color:var(--khaki)}
-.logo b{color:var(--orange)}
-.logo svg{width:22px;height:22px;fill:var(--orange)}
-.nav-links{display:none;gap:26px}
-.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;transition:.25s}
-.nav-links a:hover{color:var(--orange)}
-.burger{background:none;border:1px solid var(--line);width:40px;height:40px;border-radius:6px;cursor:pointer;display:grid;place-items:center}
-.burger span{display:block;width:18px;height:2px;background:var(--khaki);position:relative}
-.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:var(--khaki)}
-.burger span::before{top:-6px}.burger span::after{top:6px}
-.mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line)}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:14px 18px;color:var(--khaki);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Сталеве Братство">
+    <link rel="apple-touch-icon" href="icon-192.png">
 
-/* ===== HERO (компактний) ===== */
-.hero{padding:34px 0 26px}
-.hero-grid{display:grid;gap:20px}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:2px;color:var(--olive);border:1px solid var(--line);padding:5px 10px;border-radius:4px;margin-bottom:16px}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.2}}
-h1{font-family:var(--stencil);font-size:clamp(2.1rem,7vw,3.4rem);line-height:.95;letter-spacing:1px}
-h1 em{font-style:normal;color:var(--orange)}
-.hero p{color:var(--muted);font-size:1rem;max-width:46ch;margin:14px 0 20px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;text-decoration:none;border-radius:6px;transition:.25s}
-.btn-solid{background:var(--orange);color:#0b0b0b}
-.btn-solid:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.btn-ghost{border:1px solid var(--line);color:var(--khaki)}
-.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
 
-/* статус-панель */
-.status{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.status h3{font-family:var(--mono);font-size:.7rem;letter-spacing:2px;color:var(--olive);margin-bottom:12px}
-.status-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:.82rem}
-.status-row:last-child{border-bottom:none}
-.status-row b{color:var(--orange);font-weight:400}
-.corners{position:relative}
-.corners::before,.corners::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--orange)}
-.corners::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
-.corners::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #0f110e;
+            --bg-panel: #1a1d18;
+            --bg-card: #222620;
+            --accent-gold: #c5a059;
+            --accent-gold-dim: #8a703e;
+            --text-main: #e0e0e0;
+            --text-muted: #8b9bb4;
+            --border-color: #3a4035;
+            --font-head: 'Oswald', sans-serif;
+            --font-body: 'Courier Prime', monospace;
+            --spacing-section: 80px;
+            --container-width: 1100px;
+        }
 
-/* ===== SECTION HEAD ===== */
-section{padding:34px 0}
-.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.sec-num{font-family:var(--mono);color:var(--orange);font-size:.8rem}
-.sec-head h2{font-family:var(--stencil);font-size:clamp(1.4rem,4.5vw,2rem);letter-spacing:1px}
-.sec-head .line{flex:1;height:1px;background:var(--line)}
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-/* ===== LEADERS (гориз. скрол на моб) ===== */
-.leaders-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
-.leaders-track::-webkit-scrollbar{display:none}
-.leader{scroll-snap-align:start;flex:0 0 82%;max-width:320px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
-.leader .rank{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:.65rem;color:#0b0b0b;background:var(--olive);padding:3px 8px;border-radius:3px;letter-spacing:1px}
-.leader .ava{width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,var(--panel2),#0e120f);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--stencil);font-size:1.3rem;color:var(--orange);margin-bottom:14px}
-.leader h4{font-family:var(--stencil);font-size:1.05rem;letter-spacing:.5px;margin-bottom:2px}
-.leader .role{color:var(--olive);font-family:var(--mono);font-size:.72rem;letter-spacing:1px;margin-bottom:10px}
-.leader p{color:var(--muted);font-size:.9rem}
-.leader .tagline{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
-.leader .tagline b{color:var(--orange);font-weight:400}
+        /* --- ATMOSPHERE --- */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998;
+            background: radial-gradient(circle, transparent 50%, #000000 100%);
+        }
 
-/* ===== RULES ===== */
-.rules{display:grid;gap:10px}
-.rule{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:8px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
-.rule .n{font-family:var(--stencil);color:var(--orange);font-size:1.1rem;min-width:34px}
-.rule h4{font-size:1rem;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
-.rule p{color:var(--muted);font-size:.88rem}
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 2px; color: var(--text-main); }
+        h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; border-left: 4px solid var(--accent-gold); padding-left: 15px; }
+        p { margin-bottom: 1rem; font-size: 1rem; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        /* --- UTILITIES --- */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        
+        .btn {
+            display: inline-block; background: transparent; border: 1px solid var(--accent-gold);
+            color: var(--accent-gold); padding: 12px 30px; font-family: var(--font-head);
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn:hover { background: var(--accent-gold); color: var(--bg-dark); box-shadow: 0 0 15px rgba(197, 160, 89, 0.3); }
 
-/* ===== FAQ + CONTACTS (раз на ПК) ===== */
-.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
-.faq-q{width:100%;background:none;border:none;color:var(--khaki);font-family:'Rajdhani';font-size:.98rem;font-weight:700;text-align:left;padding:15px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.faq-q svg{width:16px;height:16px;stroke:var(--orange);flex-shrink:0;transition:.3s}
-.faq-item.on .faq-q svg{transform:rotate(180deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 16px 15px;color:var(--muted);font-size:.9rem}
-.faq-item.on .faq-a{max-height:220px}
-.faq-item.on{border-color:var(--orange)}
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 
-.comms{display:grid;gap:12px}
-.comm{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--khaki);transition:.25s}
-.comm:hover{border-color:var(--orange);transform:translateY(-2px)}
-.comm svg{width:34px;height:34px;fill:var(--khaki);flex-shrink:0}
-.comm:hover svg{fill:var(--orange)}
-.comm .t{font-weight:700;font-size:1rem}
-.comm .d{color:var(--muted);font-size:.82rem}
-.comm .go{margin-left:auto;font-family:var(--mono);color:var(--orange);font-size:.8rem}
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 17, 14, 0.95); backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--border-color); padding: 15px 0;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: var(--accent-gold); }
+        .logo svg { width: 30px; height: 30px; fill: var(--accent-gold); }
+        .desktop-nav { display: none; }
+        @media(min-width: 768px) { .desktop-nav { display: flex; gap: 30px; } .burger-btn { display: none; } }
+        .desktop-nav a { font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); }
+        .desktop-nav a:hover { color: var(--accent-gold); }
+        .burger-btn { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+        .burger-btn span { display: block; width: 25px; height: 2px; background: var(--accent-gold); transition: 0.3s; }
 
-/* ===== FOOTER ===== */
-footer{border-top:1px solid var(--line);padding:22px 0;text-align:center}
-footer p{font-family:var(--mono);font-size:.7rem;letter-spacing:1px;color:var(--muted)}
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh;
+            background: var(--bg-panel); z-index: 2000; padding: 60px 30px; transition: 0.4s ease;
+            border-left: 1px solid var(--accent-gold-dim); display: flex; flex-direction: column; gap: 20px;
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a { font-family: var(--font-head); font-size: 1.5rem; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .close-menu { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--text-muted); font-size: 2rem; cursor: pointer; }
+        .overlay-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1500; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .overlay-bg.open { opacity: 1; pointer-events: auto; }
 
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:.6s ease}
-.rv.on{opacity:1;transform:none}
+        /* --- HERO --- */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding-top: 60px; }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15,17,14,0.3), var(--bg-dark)), repeating-linear-gradient(45deg, #1a1d18 0, #1a1d18 10px, #151813 10px, #151813 20px);
+            z-index: 0;
+        }
+        .smoke { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at 50% 120%, rgba(60,60,60,0.2), transparent 70%); animation: breathe 10s infinite alternate; z-index: 1; }
+        @keyframes breathe { from { opacity: 0.5; transform: scale(1); } to { opacity: 0.8; transform: scale(1.1); } }
+        .hero-content { z-index: 2; max-width: 800px; padding: 20px; }
+        .emblem-large { width: 120px; height: 120px; margin: 0 auto 20px; fill: var(--accent-gold); filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.2)); animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 10px; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        .motto { font-size: clamp(1rem, 3vw, 1.5rem); color: var(--accent-gold); margin-bottom: 30px; font-weight: 300; letter-spacing: 3px; }
+        .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0.7; animation: bounce 2s infinite; }
+        .scroll-indicator span { font-size: 0.7rem; margin-bottom: 5px; text-transform: uppercase; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);} 40% {transform: translateY(-10px) translateX(-50%);} 60% {transform: translateY(-5px) translateX(-50%);} }
 
-/* ===== ПЛАНШЕТ ===== */
-@media(min-width:640px){
-  .leader{flex:0 0 46%}
-  .rules{grid-template-columns:1fr 1fr}
-  .comms{grid-template-columns:1fr 1fr}
-}
+        /* --- SECTIONS COMMON --- */
+        section { padding: var(--spacing-section) 0; position: relative; }
+        .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-color), transparent); margin: 20px 0; }
 
-/* ===== ПК ===== */
-@media(min-width:1024px){
-  .nav-links{display:flex}
-  .burger{display:none}
-  .hero{padding:60px 0 50px}
-  .hero-grid{grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
-  section{padding:54px 0}
-  .leader{flex:1;max-width:none}
-  .leaders-track{overflow:visible}
-  .leaders-track{display:grid;grid-template-columns:repeat(3,1fr)}
-  .intel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
-  .rules{grid-template-columns:1fr 1fr}
-}
-</style>
+        /* --- HISTORY --- */
+        .history-paper {
+            background: #e3dac9; color: #2b2b2b; padding: 40px; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: rotate(-1deg); max-width: 800px; margin: 0 auto;
+        }
+        .history-paper::before {
+            content: "TOP SECRET // ARCHIVE"; position: absolute; top: 10px; right: 10px;
+            font-family: var(--font-head); font-size: 0.8rem; color: #a03030; border: 2px solid #a03030; padding: 2px 8px; transform: rotate(5deg); opacity: 0.7;
+        }
+        .history-paper h2 { color: #1a1d18; border-color: #1a1d18; margin-bottom: 20px; }
+        .stamp {
+            position: absolute; bottom: 20px; right: 20px; width: 80px; height: 80px;
+            border: 3px double #333; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-family: var(--font-head); transform: rotate(-15deg); opacity: 0.6; font-size: 0.8rem; text-align: center;
+        }
+
+        /* --- LEADERSHIP --- */
+        .leaders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .leader-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 30px; position: relative; overflow: hidden; transition: 0.3s; }
+        .leader-card:hover { border-color: var(--accent-gold); transform: translateY(-5px); }
+        .leader-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent-gold); transform: scaleX(0); transform-origin: left; transition: 0.4s; }
+        .leader-card:hover::after { transform: scaleX(1); }
+        .leader-role { font-size: 0.8rem; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .leader-nick { font-size: 1.8rem; font-family: var(--font-head); margin-bottom: 10px; }
+        .leader-desc { font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+
+        /* --- RULES --- */
+        .rules-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .rule-item { display: flex; align-items: flex-start; gap: 15px; padding: 20px; background: rgba(255,255,255,0.02); border-left: 2px solid var(--border-color); }
+        .rule-num { font-family: var(--font-head); font-size: 2rem; color: var(--accent-gold-dim); line-height: 1; }
+        .rule-text h4 { font-size: 1.1rem; margin-bottom: 5px; color: var(--text-main); }
+        .rule-text p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+        /* --- JOIN / LINKS SECTION (UPDATED) --- */
+        .join-section { text-align: center; background: radial-gradient(circle at center, #1f241e 0%, var(--bg-dark) 70%); }
+        .join-wrapper {
+            max-width: 700px; margin: 0 auto; border: 1px solid var(--border-color);
+            padding: 40px 20px; position: relative;
+        }
+        /* Decorative corners */
+        .join-wrapper::before, .join-wrapper::after {
+            content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--accent-gold); transition: 0.3s;
+        }
+        .join-wrapper::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+        .join-wrapper::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+        .join-desc { margin-bottom: 40px; color: var(--text-muted); max-width: 500px; margin-left: auto; margin-right: auto; }
+        
+        .social-grid { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        @media(min-width: 600px) { .social-grid { flex-direction: row; justify-content: center; } }
+
+        .social-btn-large {
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+            width: 100%; max-width: 300px; padding: 20px;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            font-family: var(--font-head); font-size: 1.2rem; font-weight: bold;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        
+        .social-btn-large.discord:hover { border-color: #5865F2; color: #5865F2; box-shadow: 0 0 20px rgba(88, 101, 242, 0.2); }
+        .social-btn-large.telegram:hover { border-color: #229ED9; color: #229ED9; box-shadow: 0 0 20px rgba(34, 158, 217, 0.2); }
+        
+        .social-btn-large svg { width: 28px; height: 28px; fill: currentColor; }
+        
+        .pulse-ring {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100%; height: 100%; border: 1px solid currentColor; opacity: 0;
+            animation: pulse-ring-anim 2s infinite; pointer-events: none;
+        }
+        @keyframes pulse-ring-anim { 0% { width: 100%; height: 100%; opacity: 0.5; } 100% { width: 140%; height: 180%; opacity: 0; } }
+
+        /* --- FOOTER --- */
+        footer { background: #0b0c0a; border-top: 1px solid var(--border-color); padding: 40px 0; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+        .footer-logo { width: 40px; height: 40px; fill: var(--border-color); margin-bottom: 10px; }
+
+        /* --- AUDIO CONTROL --- */
+        .audio-control {
+            position: fixed; bottom: 20px; right: 20px; width: 40px; height: 40px;
+            background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; opacity: 0.7; transition: 0.3s;
+        }
+        .audio-control:hover { opacity: 1; border-color: var(--accent-gold); }
+        .audio-control svg { width: 20px; height: 20px; fill: var(--text-main); }
+
+        /* --- INSTALL PROMPT --- */
+        #install-prompt {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-panel);
+            border-top: 1px solid var(--accent-gold); padding: 15px; display: flex; justify-content: space-between; align-items: center;
+            transform: translateY(100%); transition: 0.4s; z-index: 3000;
+        }
+        #install-prompt.show { transform: translateY(0); }
+        .install-actions button { padding: 8px 15px; margin-left: 10px; font-size: 0.8rem; }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="nav">
-      <a href="#" class="logo">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg>
-        СТАЛЕВЕ <b>БРАТСТВО</b>
-      </a>
-      <nav class="nav-links">
-        <a href="#lead">Керівництво</a>
-        <a href="#rules">Правила</a>
-        <a href="#intel">FAQ</a>
-        <a href="#intel">Зв'язок</a>
-      </nav>
-      <button class="burger" id="burger" aria-label="меню"><span></span></button>
-    </div>
-    <div class="mobile-menu" id="mmenu">
-      <a href="#lead">Керівництво</a>
-      <a href="#rules">Правила</a>
-      <a href="#intel">FAQ та Зв'язок</a>
-    </div>
-  </div>
-</header>
+    <!-- Visual Effects -->
+    <div class="noise-overlay"></div>
+    <div class="vignette"></div>
 
-<!-- HERO -->
-<div class="hz"></div>
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="rv">
-        <span class="kicker"><i></i>НАБІР ВІДКРИТО</span>
-        <h1>СТАЛЕВЕ<br><em>БРАТСТВО</em></h1>
-        <p>Зграя, де кожен знає своє місце. Дисципліна, вогонь та братерство — ми тримаємо район і не здаємо позицій.</p>
-        <div class="hero-cta">
-          <a href="#intel" class="btn btn-solid">Подати заявку</a>
-          <a href="#rules" class="btn btn-ghost">Статут</a>
+    <!-- Audio Placeholder -->
+    <div class="audio-control" id="audio-toggle" aria-label="Увімкнути звук">
+        <svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 100 100"><path d="M50 10 L60 30 L80 30 L65 45 L70 65 L50 55 L30 65 L35 45 L20 30 L40 30 Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="50" cy="50" r="15" fill="currentColor"/><rect x="45" y="70" width="10" height="20" fill="currentColor"/></svg>
+                СТАЛЕВЕ БРАТСТВО
+            </a>
+            <nav class="desktop-nav">
+                <a href="#history">Історія</a>
+                <a href="#leadership">Керівництво</a>
+                <a href="#rules">Статут</a>
+                <a href="#join">Вступ</a>
+            </nav>
+            <button class="burger-btn" id="burger-btn" aria-label="Меню"><span></span><span></span><span></span></button>
         </div>
-      </div>
-      <div class="status corners rv">
-        <h3>// СТАН СІМ'Ї</h3>
-        <div class="status-row"><span>СКЛАД</span><b>42 / 50</b></div>
-        <div class="status-row"><span>СЕРВЕР</span><b>ONLINE 04</b></div>
-        <div class="status-row"><span>БОЙОВИЙ ДУХ</span><b>MAX</b></div>
-        <div class="status-row"><span>ЗАСНОВАНО</span><b>2026</b></div>
-        <div class="status-row"><span>ЛІДЕР</span><b>Sergiy_Hope</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="hz"></div>
+    </header>
 
-<!-- LEADERS -->
-<section id="lead">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-num">SEC-01</span>
-      <h2>Керівництво</h2>
-      <span class="line"></span>
+    <!-- Mobile Menu -->
+    <div class="overlay-bg" id="overlay-bg"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu">&times;</button>
+        <a href="#history" class="mobile-link">Історія</a>
+        <a href="#leadership" class="mobile-link">Керівництво</a>
+        <a href="#rules" class="mobile-link">Правила</a>
+        <a href="#join" class="mobile-link">Вступ</a>
     </div>
-    <div class="leaders-track">
-      <div class="leader rv">
-        <span class="rank">LDR</span>
-        <div class="ava">L</div>
-        <h4>Sergiy_Hope</h4>
-        <div class="role">ЛІДЕР / ЗАСНОВНИК</div>
-        <p>Тримає курс сім'ї, вирішує стратегічні питання та союзницькі угоди.</p>
-        <div class="tagline"><span>РАНГ <b>10</b></span></div>
-      </div>
-      <div class="leader rv">
-        <span class="rank">2IC</span>
-        <div class="ava">D</div>
-        <h4>Dmytro_Titanov</h4>
-        <div class="role">ЗАСТУПНИК #1</div>
-        <p>Куратор набору.</p>
-        <div class="tagline"><span>РАНГ <b>9</b></span></div>
-      </div>
-      <div class="leader rv">
-        <span class="rank">OPS</span>
-        <div class="ava">D</div>
-        <h4>Krezy_Deyve</h4>
-        <div class="role">ЗАСТУПНИК #2</div>
-        <p>Планує бойові виїзди, тренування та розподіл спорядження.</p>
-        <div class="tagline"><span>РАНГ <b>9</b></span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- RULES -->
-<section id="rules" style="background:rgba(0,0,0,.25)">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-num">SEC-02</span>
-      <h2>Статут</h2>
-      <span class="line"></span>
-    </div>
-    <div class="rules">
-      <div class="rule rv"><span class="n">01</span><div><h4>Субординація</h4><p>Слово лідера — закон. Наказ виконується беззаперечно.</p></div></div>
-      <div class="rule rv"><span class="n">02</span><div><h4>Без Порушень</h4><p>Тільки обґрунтовані події. Самохаос карається вигнанням.</p></div></div>
-      <div class="rule rv"><span class="n">03</span><div><h4>Голосовий зв'язок</h4><p>Мікрофон обов'язковий на всіх подіях та зборах.</p></div></div>
-      <div class="rule rv"><span class="n">04</span><div><h4>Один за всіх</h4><p>Брата не кидаємо. Зрада або стукацтво — вигнання.</p></div></div>
-    </div>
-  </div>
-</section>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="smoke"></div>
+            <div class="hero-content reveal">
+                <svg class="emblem-large" viewBox="0 0 100 100">
+                    <g stroke="var(--accent-gold)" stroke-width="1.5" fill="none"><circle cx="50" cy="50" r="45" /><circle cx="50" cy="50" r="40" stroke-dasharray="5,5" /><path d="M50 20 L55 35 L70 35 L60 45 L65 60 L50 50 L35 60 L40 45 L30 35 L45 35 Z" fill="var(--accent-gold)" stroke="none"/><path d="M20 80 Q50 90 80 80" stroke-width="2"/></g>
+                </svg>
+                <h1>СТАЛЕВЕ БРАТСТВО</h1>
+                <p class="motto">«Честь. Єдність. Сила.»</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px;">Елітна сім'я.</p>
+                <a href="#join" class="btn">Приєднатись</a>
+            </div>
+            <div class="scroll-indicator"><span>Scroll</span><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></div>
+        </section>
 
-<!-- FAQ + CONTACTS -->
-<section id="intel">
-  <div class="wrap">
-    <div class="intel-grid">
-      <div>
-        <div class="sec-head rv">
-          <span class="sec-num">SEC-03</span>
-          <h2>FAQ</h2>
-          <span class="line"></span>
+        <!-- History Section -->
+        <section id="history">
+            <div class="container">
+                <div class="history-paper reveal">
+                    <h2>Архів Братства</h2>
+                    <p>Ми не народилися в кабінетах. Ми загартувалися в пороховому диму та багнюці передової. «Сталеве Братство» почалося як жменя відчайдухів, що вирішили тримати лінію там, де інші відступали.</p>
+                    <p>Сьогодні ми — це сім'я, вибудувана на залізній дисципліні та взаємній довірі. Тут немає місця егоїзму. Твій побратим — твоя страховка. Наша історія пишеться не чорнилом, а спільними перемогами.</p>
+                    <div class="stamp">ЗАТВЕРДЖЕНО<br>КОМАНДУВАННЯ</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Leadership Section -->
+        <section id="leadership">
+            <div class="container">
+                <h2 class="reveal">Керівний Склад</h2>
+                <div class="leaders-grid">
+                    <div class="leader-card reveal">
+                        <span class="leader-role">Командир (Лідер)</span>
+                        <div class="leader-nick">Sergiy_Hope</div>
+                        <p class="leader-desc">Стратег. Залізна воля. Гарант стабільності братства.</p>
+                    </div>
+                    <div class="leader-card reveal">
+                        <span class="leader-role">Заступник 1</span>
+                        <div class="leader-nick">Prokip_Vernyhora</div>
+                        <p class="leader-desc">Права рука.</p>
+                    </div>
+                    <div class="leader-card reveal">
+                        <span class="leader-role">Заступник 2</span>
+                        <div class="leader-nick">Krezy_Deyve</div>
+                        <p class="leader-desc">Ліва рука.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Rules Section -->
+        <section id="rules">
+            <div class="container">
+                <h2 class="reveal">Статут</h2>
+                <div class="rules-list">
+                    <div class="rule-item reveal"><div class="rule-num">01</div><div class="rule-text"><h4>Братерство понад усе</h4><p>Зрада або підстава свого карається виключенням. Ми одна сім'я.</p></div></div>
+                    <div class="rule-item reveal"><div class="rule-num">02</div><div class="rule-text"><h4>Субординація</h4><p>Наказ лідера — закон. Обговорення можливе лише після виконання.</p></div></div>
+                    <div class="rule-item reveal"><div class="rule-num">03</div><div class="rule-text"><h4>Репутація</h4><p>Поважай форму, яку носиш. Не створюй конфліктів без причини.</p></div></div>
+                    <div class="rule-item reveal"><div class="rule-num">04</div><div class="rule-text"><h4>Активність</h4><p>Ми цінуємо внесок кожного. Відсутність на зв'язку потребує попередження.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- JOIN SECTION (LINKS ONLY) -->
+        <section id="join" class="join-section">
+            <div class="container reveal">
+                <div class="join-wrapper">
+                    <h2>Центр Зв'язку</h2>
+
+                    <div class="social-grid">
+                        <!-- Discord Button -->
+                        <a href="https://discord.gg/JCVKCg9Ge" id="link-discord" target="_blank" class="social-btn-large discord">
+                            <div class="pulse-ring"></div>
+                            <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 13.97 13.97 0 0 0-.61 1.253 18.357 18.357 0 0 0-5.486 0 13.97 13.97 0 0 0-.61-1.253.074.074 0 0 0-.079-.037 19.791 19.791 0 0 0-4.885 1.515.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                            DISCORD SERVER
+                        </a>
+
+                        <!-- Telegram Button -->
+                        <a href="https://t.me/+Ql7LzPpzvtMxNDQy" id="link-telegram" target="_blank" class="social-btn-large telegram">
+                            <div class="pulse-ring"></div>
+                            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            TELEGRAM CHANNEL
+                        </a>
+                    </div>
+                  
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <svg class="footer-logo" viewBox="0 0 100 100"><path d="M50 10 L60 30 L80 30 L65 45 L70 65 L50 55 L30 65 L35 45 L20 30 L40 30 Z" /></svg>
+            <p>&copy; 2026 СТАЛЕВЕ БРАТСТВО | UA ONLINE</p>
+            <p style="opacity: 0.5; margin-top: 10px;">DOC-ID: UA-8842-ON</p>
         </div>
-        <div class="rv">
-          <div class="faq-item">
-            <button class="faq-q">Як вступити до лав сім'ї? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="faq-a"><p>Зв'яжися з нами в Discord або напиши в Telegram.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q">Чи потрібен мікрофон? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="faq-a"><p>Так, це обов'язкова вимога. Ми координуємось голосом під час кожної події.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q">Який рівень RP ви очікуєте? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="faq-a"><p>Головне — адекватність і бажання грати в команді, решті навчимо.</p></div>
-          </div>
+    </footer>
+
+    <!-- Install Prompt UI -->
+    <div id="install-prompt">
+        <div style="padding-right: 10px;"><strong>Встановити додаток</strong><br><small>Отримай швидкий доступ до штабу</small></div>
+        <div class="install-actions">
+            <button class="btn" id="btn-install">Встановити</button>
+            <button class="btn" id="btn-dismiss" style="border-color: var(--text-muted); color: var(--text-muted);">Ні</button>
         </div>
-      </div>
-      <div>
-        <div class="sec-head rv">
-          <span class="sec-num">SEC-04</span>
-          <h2>Зв'язок</h2>
-          <span class="line"></span>
-        </div>
-        <div class="comms rv">
-          <a class="comm" href="https://discord.gg/CA6KXzeuX" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.3 18.3 0 0 0-5.5 0l-.6-1.2A19.7 19.7 0 0 0 3.7 4.4C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.2-2a13 13 0 0 1-1.9-.9l.4-.3c3.9 1.8 8.2 1.8 12.1 0l.4.3c-.6.4-1.3.7-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.3-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4S9.2 15.3 8 15.3zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
-            <div><div class="t">Discord</div><div class="d">Швидкий зв'язок</div></div>
-            <span class="go">&gt;&gt;</span>
-          </a>
-          <a class="comm" href="https://t.me/+Ql7LzPpzvtMxNDQy" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 1 0 24 12 12 12 0 0 0 12 0zm5.6 8.2-1.7 8.1c-.1.6-.5.8-1 .5l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.5.3l.2-2.8 5.1-4.6c.2-.2 0-.3-.3-.1l-6.3 4-2.7-.9c-.6-.2-.6-.6.1-.9l10.6-4.1c.5-.2.9.1.7.9z"/></svg>
-            <div><div class="t">Telegram</div><div class="d">Швидкий зв'язок</div></div>
-            <span class="go">&gt;&gt;</span>
-          </a>
-        </div>
-      </div>
     </div>
-  </div>
-</section>
 
-<div class="hz"></div>
-<footer>
-  <div class="wrap"><p>© 2026 СТАЛЕВЕ БРАТСТВО</p></div>
-</footer>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- CONFIGURATION ---
+        // ВСТАВТЕ СЮДИ ВАШІ ПОСИЛАННЯ
+        const CONFIG = {
+            DISCORD_URL: "", 
+            TELEGRAM_URL: "" 
+        };
 
-<script>
-// бургер
-const burger=document.getElementById('burger'),mm=document.getElementById('mmenu');
-burger.onclick=()=>mm.classList.toggle('open');
-mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+        // Apply Links safely
+        if(CONFIG.DISCORD_URL) document.getElementById('link-discord').href = CONFIG.DISCORD_URL;
+        if(CONFIG.TELEGRAM_URL) document.getElementById('link-telegram').href = CONFIG.TELEGRAM_URL;
 
-// FAQ
-document.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
+        // --- NAVIGATION ---
+        const burger = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('overlay-bg');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
 
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
+        function toggleMenu() {
+            mobileMenu.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        burger.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // --- SCROLL ANIMATION ---
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- AUDIO SYSTEM ---
+        const audioBtn = document.getElementById('audio-toggle');
+        let isPlaying = false;
+        const ambientAudio = new Audio('ambient.mp3'); 
+        ambientAudio.loop = true;
+        ambientAudio.volume = 0.3;
+
+        audioBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                ambientAudio.pause();
+                audioBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+            } else {
+                ambientAudio.play().catch(e => console.log("Audio play failed:", e));
+                audioBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // --- PWA INSTALL LOGIC ---
+        let deferredPrompt;
+        const installPrompt = document.getElementById('install-prompt');
+        const btnInstall = document.getElementById('btn-install');
+        const btnDismiss = document.getElementById('btn-dismiss');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installPrompt.classList.add('show');
+        });
+
+        btnInstall.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installPrompt.classList.remove('show');
+            }
+        });
+
+        btnDismiss.addEventListener('click', () => {
+            installPrompt.classList.remove('show');
+        });
+    </script>
 </body>
 </html>
